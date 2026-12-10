@@ -66,7 +66,7 @@ export const privacy: LegalSection[] = [
     heading: "Your choices and rights",
     paragraphs: [
       "You can ask us what personal information we hold about you, ask us to correct or delete it, or ask us to stop contacting you. Depending on where you live, you may have further rights under local privacy law, such as the right to object to certain uses or to receive a copy of your information.",
-      "To make a request, write to hello@hashtrik.com. We will respond within a reasonable time and will not treat you differently for making a request.",
+      "To make a request, write to hashtrikusa@gmail.com. We will respond within a reasonable time and will not treat you differently for making a request.",
     ],
   },
   {
@@ -94,7 +94,7 @@ export const privacy: LegalSection[] = [
     id: "contact",
     heading: "Contact us",
     paragraphs: [
-      "Questions about this policy or about your information can be sent to hello@hashtrik.com. Hashtrik is based in Lansdale, Pennsylvania, United States.",
+      "Questions about this policy or about your information can be sent to hashtrikusa@gmail.com. Hashtrik is based in Lansdale, Pennsylvania, United States.",
     ],
   },
 ];
@@ -196,7 +196,7 @@ export const terms: LegalSection[] = [
     id: "contact",
     heading: "Contact us",
     paragraphs: [
-      "Questions about these terms can be sent to hello@hashtrik.com. Hashtrik is based in Lansdale, Pennsylvania, United States.",
+      "Questions about these terms can be sent to hashtrikusa@gmail.com. Hashtrik is based in Lansdale, Pennsylvania, United States.",
     ],
   },
 ];

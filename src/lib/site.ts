@@ -4,7 +4,7 @@
 export const site = {
   name: "Hashtrik",
   url: "https://hashtrik.com",
-  email: "hello@hashtrik.com",
+  email: "hashtrikusa@gmail.com",
   hours: "Monday to Friday, 9am to 6pm ET",
   address: {
     city: "Lansdale",
