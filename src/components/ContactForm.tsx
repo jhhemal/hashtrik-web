@@ -3,18 +3,55 @@
 import { useState } from "react";
 import { site } from "@/lib/site";
 
-// There is no backend yet: sending opens a ready-written draft in the
-// visitor's own email app. Swap handleSubmit for a real API call later.
-export function ContactForm() {
-  const [opened, setOpened] = useState(false);
+// Enquiries go straight into the Hashtrik portal (Leads inbox), which emails the team
+// and sends an auto-reply. If the portal can't be reached, it falls back to an email draft.
+const PORTAL = process.env.NEXT_PUBLIC_PORTAL_URL || "https://portal.hashtrik.com";
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
+export function ContactForm() {
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "draft" | "error">("idle");
+  const [error, setError] = useState("");
+
+  function openDraft(data: FormData) {
     const subject = `New project from ${data.get("name")}`;
     const body = `${data.get("idea")}\n\nType: ${data.get("type")}\nBudget: ${data.get("budget")}\n\n${data.get("name")}\n${data.get("email")}`;
     window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setOpened(true);
+    setState("draft");
+  }
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    setState("sending");
+    setError("");
+    try {
+      const res = await fetch(`${PORTAL}/api/leads`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(data)),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (res.ok) {
+        form.reset();
+        setState("sent");
+      } else if (res.status === 400 || res.status === 429) {
+        setError(json.error || "Please check the form and try again.");
+        setState("error");
+      } else {
+        openDraft(data);
+      }
+    } catch {
+      openDraft(data);
+    }
+  }
+
+  if (state === "sent") {
+    return (
+      <div className="card p-8 text-center" role="status">
+        <p className="text-2xl font-semibold">Thanks — we have your message.</p>
+        <p className="mt-3 text-muted">We reply within one working day. Check your inbox for a confirmation from {site.email}.</p>
+      </div>
+    );
   }
 
   return (
@@ -66,13 +103,17 @@ export function ContactForm() {
           className="field mt-2 resize-y"
         />
       </div>
-      <button type="submit" className="button w-full text-lg">
-        Open email draft
+      {/* Spam trap: people never see or fill this */}
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+      <button type="submit" className="button w-full text-lg" disabled={state === "sending"}>
+        {state === "sending" ? "Sending…" : "Send message"}
       </button>
       <p aria-live="polite" className="text-center text-sm text-muted">
-        {opened
-          ? `Your email app should now show a draft. Press send there. If nothing opened, write to ${site.email}.`
-          : "This opens a ready-written draft in your email app."}
+        {state === "error"
+          ? error
+          : state === "draft"
+            ? `Your email app should now show a draft. Press send there. If nothing opened, write to ${site.email}.`
+            : "We reply within one working day."}
       </p>
     </form>
   );

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Closing } from "@/components/Closing";
 import { Engagements } from "@/components/Engagements";
 import { Faq } from "@/components/Faq";
+import { Packages } from "@/components/Packages";
 import { Stack } from "@/components/Stack";
 import { PageIntro } from "@/components/PageIntro";
 import { ServiceIcon } from "@/components/ServiceIcon";
@@ -64,6 +65,7 @@ export default function Services() {
 
       <Steps />
       <Engagements />
+      <Packages />
 
       <section className="wrap pb-20" data-reveal>
         <div className="flex flex-col items-start gap-5 rounded-[1.75rem] bg-tint p-7 md:flex-row md:items-center md:justify-between md:p-9">
